@@ -286,47 +286,77 @@ h3 { font-size: 1.125rem; }
 
 /* ---- Team ---- */
 
-.team-grid {
+/* ---- Team: person tiles ----
+   Eine Kachel traegt Name, Affiliation, Kurztext und optional genau einen
+   externen Link. Avatar und Monogramm sind austauschbar, damit eine Kachel
+   ohne Bild nicht halbleer aussieht. */
+
+.person-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
 }
-.team-card {
-  text-align: center;
-  padding: 28px 16px;
+.person {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+  padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   transition: transform .25s, box-shadow .25s;
 }
-.team-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-}
-.team-card.pi {
-  grid-column: span 1;
-  border-color: var(--dusk);
-}
-.team-avatar {
-  width: 80px; height: 80px;
-  border-radius: 50%;
-  margin: 0 auto 14px;
-  object-fit: cover;
-  background: var(--bg-alt);
-}
-.team-card h3 { font-size: 0.95rem; margin-bottom: 2px; }
-.team-card .role { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
-.team-card .links { display: flex; justify-content: center; gap: 8px; }
-.team-card .links a {
+.person:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.05); }
+.person .avatar,
+.person .monogram { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.person .avatar { background: var(--bg-alt); }
+/* Hintergrund und Farbe hier und nicht in einer eigenen .monogram-Regel:
+   .person .monogram ist spezifischer und wuerde sie sonst ueberschreiben --
+   das Monogramm stuende weiss auf fast weiss. */
+.person .monogram {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px;
-  border-radius: 6px;
-  background: var(--bg-alt);
-  color: var(--text-secondary);
-  font-size: 13px;
-  transition: background .2s, color .2s;
+  background: var(--dusk-dark); color: #fff; font-weight: 600; font-size: 1rem;
 }
-.team-card .links a:hover { background: var(--charcoal); color: #fff; }
+.person h4 { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.person .affil { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+.person p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px; }
+.person .out {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 500; color: var(--charcoal);
+  border-bottom: 1px solid var(--border); padding-bottom: 1px;
+}
+.person .out:hover { border-color: var(--charcoal); }
+.person .out svg { opacity: .6; }
+
+/* PI: volle Breite, abgesetzter Rahmen */
+.person.pi { grid-column: 1 / -1; grid-template-columns: 88px 1fr; border-color: var(--dusk); }
+.person.pi .avatar { width: 88px; height: 88px; }
+.person.pi h4 { font-size: 1.15rem; font-weight: 700; }
+.person.pi .role {
+  font-size: 0.74rem; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--dusk-dark); margin-bottom: 2px;
+}
+
+/* Rollengruppe: Ueberschrift plus Raster. Eine Gruppe ohne Kachel blendet sich
+   aus, damit niemand beim Eintragen Ueberschriften an- und abschalten muss. */
+.role-group { margin-top: 30px; }
+.role-group:not(:has(.person)) { display: none; }
+.role-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.role-head h3 {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--text-secondary); white-space: nowrap;
+}
+.role-head .rule { flex: 1; height: 1px; background: var(--border); }
+.role-head .hint { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+
+/* Alumni: bewusst leise, ohne Bilder */
+.alumni { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--border); }
+.alumni h3 {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px;
+}
+.alumni p { font-size: 0.9rem; color: var(--text-secondary); max-width: 80ch; }
+.alumni b { font-weight: 600; color: var(--text-primary); }
 
 /* ---- Projects ---- */
 
@@ -461,7 +491,6 @@ h3 { font-size: 1.125rem; }
 
 @media (max-width: 1024px) {
   .card-grid { grid-template-columns: repeat(2, 1fr); }
-  .team-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 768px) {
@@ -491,7 +520,9 @@ h3 { font-size: 1.125rem; }
   .card-grid,
   .project-grid,
   .software-grid { grid-template-columns: 1fr; }
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .person-grid { grid-template-columns: 1fr; }
+  .person.pi { grid-template-columns: 72px 1fr; }
+  .person.pi .avatar { width: 72px; height: 72px; }
   .book-feature { grid-template-columns: 1fr; gap: 20px; }
   .news-item { padding: 20px; gap: 16px; }
   .news-thumb { flex: 0 0 80px; }
@@ -504,6 +535,8 @@ h3 { font-size: 1.125rem; }
   .footer .container { flex-direction: column; gap: 12px; text-align: center; }
 }
 
-@media (max-width: 480px) {
-  .team-grid { grid-template-columns: 1fr; }
+/* Unter 620px wuerde der erlaeuternde Zusatz an der Gruppenueberschrift die
+   Zeile sprengen; die Information steht ohnehin auf jeder Kachel. */
+@media (max-width: 620px) {
+  .role-head .hint { display: none; }
 }

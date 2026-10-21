@@ -30,6 +30,7 @@
     <ul class="nav-links">
       <li><a href="#news">News</a></li>
       <li><a href="#book">Book</a></li>
+      <li><a href="#team">Team</a></li>
       <!-- <li><a href="#team">Team</a></li> -->
       <li><a href="#projects">Projects</a></li>
       <li><a href="#software">Software</a></li>
@@ -217,103 +218,79 @@
 </section>
 
 <!-- ============================================================ Team
-     VORUEBERGEHEND AUSGEBLENDET (AB, 2026-10-18): Abschnitt wirkt leer/unfertig.
-     Zum Wiedereinblenden diesen Kommentar und den Navigationslink oben entfernen.
-     Offen: 3 der 9 Karten haben gar kein Avatarbild (Kopper, Stueber, Langbein);
-     die uebrigen ziehen es von github.com/<user>.png.
+
+     STRUKTUR STEHT, KACHELN KOMMEN PER PULL REQUEST (AB, 2026-10-21).
+     Wer sich eintragen will, kopiert die Vorlage unten in das passende
+     .person-grid und aendert nur den eigenen Block. Siehe CONTRIBUTING.md.
+
+     Vorlage fuer eine Kachel -- Avatar ODER Monogramm, Link optional:
+
+     <div class="person">
+       <img class="avatar" src="https://github.com/<handle>.png?size=120" alt="">
+       OR, wenn kein Avatar gewuenscht:
+       <span class="monogram">XY</span>
+       <div>
+         <h4>Vorname Nachname</h4>
+         <div class="affil">Rolle, Institution</div>
+         <p>Ein bis zwei Saetze zum Forschungsschwerpunkt.</p>
+         <a class="out" href="https://..." target="_blank">Link-Text
+           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+       </div>
+     </div>
+
+     Eine Rollengruppe ohne Kachel blendet sich selbst aus
+     (.role-group:not(:has(.person)) in css/style.css), es muss also niemand
+     Ueberschriften an- oder abschalten.
 -->
-<!--
 <section id="team">
   <div class="container">
     <span class="section-label">Team</span>
     <h2>Our Group</h2>
-    <p class="section-desc">Researchers from multiple universities working together on survival analysis and machine learning.</p>
+    <p class="section-desc">The focus group brings together researchers working on survival and event-history analysis, at LMU Munich and at partner institutions.</p>
 
-    <div class="team-grid">
-      <div class="team-card pi fade-up">
-        <img class="team-avatar" src="https://github.com/adibender.png?size=160" alt="Andreas Bender">
-        <h3>Dr. Andreas Bender</h3>
-        <div class="role">Principal Investigator</div>
-        <div class="links">
-          <a href="https://github.com/adibender" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/bblodfon.png?size=160" alt="John Zobolas">
-        <h3>Dr. John Zobolas</h3>
-        <div class="role">Postdoc</div>
-        <div class="links">
-          <a href="https://github.com/bblodfon" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/slds-lmu.png?size=160" alt="Lukas Burk">
-        <h3>Lukas Burk</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/jemus42" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/johpil.png?size=160" alt="Johannes Piller">
-        <h3>Johannes Piller</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/johpil" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/simonwiegrebe.png?size=160" alt="Simon Wiegrebe">
-        <h3>Simon Wiegrebe</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/simonwiegrebe" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <h3>Philipp Kopper</h3>
-        <div class="role">PhD Student</div>
-      </div>
-
-      <div class="team-card fade-up">
-        <h3>Theresa St&uuml;ber</h3>
-        <div class="role">PhD Student</div>
-      </div>
-
-      <div class="team-card fade-up">
-        <h3>Sophie Langbein</h3>
-        <div class="role">PhD Student</div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/leaorsini.png?size=160" alt="Lea Orsini">
-        <h3>Lea Orsini</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/leaorsini" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
+    <div class="person-grid">
+      <div class="person pi">
+        <img class="avatar" src="https://github.com/adibender.png?size=192" alt="Andreas Bender">
+        <div>
+          <div class="role">Principal Investigator</div>
+          <h4>Dr. Andreas Bender</h4>
+          <div class="affil">Department of Statistics, LMU Munich &middot; Munich Center for Machine Learning</div>
+          <p>Leads the focus group and sets its research agenda: machine learning for time-to-event data, with a focus on reduction techniques, evaluation of survival predictions, and piece-wise exponential additive models.</p>
+          <a class="out" href="https://adibender.github.io" target="_blank">adibender.github.io
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>
     </div>
+
+    <div class="role-group">
+      <div class="role-head">
+        <h3>Members</h3><span class="rule"></span>
+        <span class="hint">LMU Munich, Department of Statistics</span>
+      </div>
+      <div class="person-grid">
+        <!-- Kacheln hier einfuegen -->
+      </div>
+    </div>
+
+    <div class="role-group">
+      <div class="role-head">
+        <h3>Associated researchers</h3><span class="rule"></span>
+        <span class="hint">based at partner institutions</span>
+      </div>
+      <div class="person-grid">
+        <!-- Kacheln hier einfuegen -->
+      </div>
+    </div>
+
+    <!-- Alumni, sobald es welche zu nennen gibt. Fliesstext, keine Bilder:
+    <div class="alumni">
+      <h3>Alumni</h3>
+      <p><b>Vorname Nachname</b> (PhD 2024, now ... at ...) &middot;
+         <b>Vorname Nachname</b> (MSc 2023, now ... at ...)</p>
+    </div>
+    -->
   </div>
 </section>
--->
 
 <!-- ============================================================ Projects -->
 
