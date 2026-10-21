@@ -139,7 +139,9 @@ h3 { font-size: 1.125rem; }
   display: grid;
   grid-template-columns: 160px 1fr;
   gap: 32px;
-  align-items: start;
+  /* zentriert, seit der Buchblock allein in seiner Sektion steht: sonst klafft
+     unter dem Text die Hoehe des Covers als Leerraum */
+  align-items: center;
   margin-top: 20px;
   padding: 28px 24px;
   background: var(--surface);
