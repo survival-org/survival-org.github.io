@@ -15,9 +15,9 @@ const people = [
   {
     name: 'Dr. John Zobolas',
     status: 'active',
-    role: 'Postdoc',
+    role: 'Researcher',
     affiliation: 'Oslo University Hospital',
-    photo: 'https://github.com/bblodfon.png?size=160',
+    photo: 'assets/team/john.jpg',
     url: 'https://ous-research.no/home/aittokallio/Group-members/22409',
   },
   {
