@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2026-10-19">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11">
 </head>
 <body>
 
@@ -29,8 +29,7 @@
     </a>
     <ul class="nav-links">
       <li><a href="#news">News</a></li>
-      <li><a href="#about">Research</a></li>
-      <!-- <li><a href="#team">Team</a></li> -->
+      <li><a href="#team">Team</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#software">Software</a></li>
       <li><a href="#publications">Publications</a></li>
@@ -47,10 +46,9 @@
   <div class="container">
     <div class="hero-content">
       <h1><span style="color: var(--dusk-dark)">Machine Learning</span><br>Survival Analysis</h1>
-      <p class="tagline">We develop statistical and machine learning methods for time-to-event data &mdash; from deep learning architectures to proper evaluation frameworks.</p>
+      <p class="tagline">We develop statistical and machine learning methods for time-to-event and event-history analysis &mdash; from flexible additive models and deep learning architectures to neutral benchmarking and proper evaluation frameworks.</p>
       <div class="hero-buttons">
         <a href="#projects" class="btn btn-primary">Our Research</a>
-        <a href="https://survival-org.github.io/DL4Survival/" class="btn btn-outline" target="_blank">DL4Survival Review</a>
         <a href="https://github.com/survival-org" class="btn btn-outline" target="_blank">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           GitHub
@@ -140,36 +138,6 @@
         </div>
       </article>
 
-      <article class="news-item fade-up" data-date="2025-10-01">
-        <div class="news-body">
-          <div class="news-meta">
-            <time datetime="2025-10-01">1 October 2025</time>
-            <span class="news-tag">Paper</span>
-          </div>
-          <h3>On Training Survival Models with Scoring Rules</h3>
-          <p>How should a survival model &mdash; a neural one in particular &mdash; be trained? The paper compares training objectives, among them the likelihood, the Brier score and the CRPS, and analyses their properties for survival prediction both theoretically and empirically.</p>
-          <div class="news-meta news-cite">Kopper, R&uuml;gamer, Sonabend, Bischl &amp; Bender &middot; ECML PKDD 2025, LNCS 16019, 74&ndash;91</div>
-          <div class="news-links">
-            <a href="https://doi.org/10.1007/978-3-032-06109-6_5" target="_blank" class="btn btn-outline">Paper</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="news-item fade-up" data-date="2025-02-18">
-        <div class="news-body">
-          <div class="news-meta">
-            <time datetime="2025-02-18">18 February 2025</time>
-            <span class="news-tag">Paper</span>
-          </div>
-          <h3>High-Dimensional Variable Selection with Competing Events</h3>
-          <p>Penalized Cox regression handles each event type on its own and discards what the causes have in common. Cooperative penalized regression instead fits two cause-specific models in alternation, each one handed the other&rsquo;s coefficients as prior information, so shared effects are used rather than ignored.</p>
-          <div class="news-meta news-cite">Burk, Bender &amp; Wright &middot; <em>Biometrical Journal</em> 67(1):e70036</div>
-          <div class="news-links">
-            <a href="https://doi.org/10.1002/bimj.70036" target="_blank" class="btn btn-outline">Paper</a>
-          </div>
-        </div>
-      </article>
-
       <!-- Vorlage fuer weitere Eintraege (die news-thumb-Zeile nur bei Bedarf):
       <article class="news-item fade-up" data-date="JJJJ-MM-TT">
         <a class="news-thumb" href="#" target="_blank">
@@ -195,155 +163,26 @@
   </div>
 </section>
 
-<!-- ============================================================ About -->
-<section id="about">
-  <div class="container">
-    <span class="section-label">Research Focus</span>
-    <h2>Advancing Survival Analysis</h2>
-    <p class="section-desc">We investigate modern machine learning methods for survival and event-history analysis &mdash; bridging statistical rigor with scalable computation.</p>
-
-    <div class="card-grid">
-      <div class="card fade-up">
-        <h3>Deep Learning for Survival</h3>
-        <p>Neural network architectures for censored time-to-event data, including multi-modal and multi-state models.</p>
-      </div>
-      <div class="card fade-up">
-        <h3>Scoring Rules &amp; Evaluation</h3>
-        <p>Proper scoring rules for survival predictions &mdash; understanding what we measure when we evaluate survival models.</p>
-      </div>
-      <div class="card fade-up">
-        <h3>Reduction Techniques</h3>
-        <p>Transforming survival problems into standard regression or classification tasks to leverage existing ML toolkits.</p>
-      </div>
-      <div class="card fade-up">
-        <h3>Heterogeneous Treatment Effects</h3>
-        <p>Estimating individualized treatment effects in time-to-event settings using causal machine learning.</p>
-      </div>
-      <div class="card fade-up">
-        <h3>Multi-State Models</h3>
-        <p>Flexible frameworks for modeling complex disease trajectories with multiple intermediate and absorbing states.</p>
-      </div>
-      <div class="card fade-up">
-        <h3>Generative Approaches</h3>
-        <p>Generative models for survival data &mdash; new paradigms for simulation, augmentation, and prediction.</p>
-      </div>
-    </div>
-
-    <div class="book-feature fade-up">
-      <a class="book-cover" href="https://www.mlsabook.com" target="_blank">
-        <img src="assets/mlsa-book-cover.jpg" alt="Cover of Machine Learning for Survival Analysis by Andreas Bender and Raphael Sonabend" width="160" height="229">
-      </a>
-      <div class="book-body">
-        <span class="section-label">Book</span>
-        <h3>Machine Learning for Survival Analysis</h3>
-        <p>Andreas Bender and Raphael Sonabend bridge the theory of survival analysis with the methods, workflows and evaluation tools of modern machine learning &mdash; from nonparametric estimators and the Cox model to random forests, boosting and neural networks. Chapman &amp; Hall/CRC, 1st edition.</p>
-        <div class="book-links">
-          <a href="https://www.routledge.com/Machine-Learning-for-Survival-Analysis/Bender-Sonabend/p/book/9781032537498" target="_blank" class="btn btn-primary">Publisher</a>
-          <a href="https://www.mlsabook.com" target="_blank" class="btn btn-outline">Read online</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============================================================ Team
-     VORUEBERGEHEND AUSGEBLENDET (AB, 2026-10-18): Abschnitt wirkt leer/unfertig.
-     Zum Wiedereinblenden diesen Kommentar und den Navigationslink oben entfernen.
-     Offen: 3 der 9 Karten haben gar kein Avatarbild (Kopper, Stueber, Langbein);
-     die uebrigen ziehen es von github.com/<user>.png.
--->
-<!--
+     Die Personen stehen in js/people.js, siehe CONTRIBUTING.md. -->
 <section id="team">
   <div class="container">
     <span class="section-label">Team</span>
     <h2>Our Group</h2>
-    <p class="section-desc">Researchers from multiple universities working together on survival analysis and machine learning.</p>
+    <p class="section-desc">The focus group brings together researchers working on survival and event-history analysis, at LMU Munich and at partner institutions.</p>
 
-    <div class="team-grid">
-      <div class="team-card pi fade-up">
-        <img class="team-avatar" src="https://github.com/adibender.png?size=160" alt="Andreas Bender">
-        <h3>Dr. Andreas Bender</h3>
-        <div class="role">Principal Investigator</div>
-        <div class="links">
-          <a href="https://github.com/adibender" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
+    <div class="person-grid" data-people="pi"></div>
 
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/bblodfon.png?size=160" alt="John Zobolas">
-        <h3>Dr. John Zobolas</h3>
-        <div class="role">Postdoc</div>
-        <div class="links">
-          <a href="https://github.com/bblodfon" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
+    <div class="role-group">
+      <div class="role-head"><h3>Members</h3><span class="rule"></span></div>
+      <div class="person-grid" data-people="active"></div>
+    </div>
 
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/slds-lmu.png?size=160" alt="Lukas Burk">
-        <h3>Lukas Burk</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/jemus42" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/johpil.png?size=160" alt="Johannes Piller">
-        <h3>Johannes Piller</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/johpil" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/simonwiegrebe.png?size=160" alt="Simon Wiegrebe">
-        <h3>Simon Wiegrebe</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/simonwiegrebe" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="team-card fade-up">
-        <h3>Philipp Kopper</h3>
-        <div class="role">PhD Student</div>
-      </div>
-
-      <div class="team-card fade-up">
-        <h3>Theresa St&uuml;ber</h3>
-        <div class="role">PhD Student</div>
-      </div>
-
-      <div class="team-card fade-up">
-        <h3>Sophie Langbein</h3>
-        <div class="role">PhD Student</div>
-      </div>
-
-      <div class="team-card fade-up">
-        <img class="team-avatar" src="https://github.com/leaorsini.png?size=160" alt="Lea Orsini">
-        <h3>Lea Orsini</h3>
-        <div class="role">PhD Student</div>
-        <div class="links">
-          <a href="https://github.com/leaorsini" target="_blank" title="GitHub">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          </a>
-        </div>
-      </div>
+    <div class="team-more">
+      <a href="people.html" class="btn btn-outline">All people and alumni</a>
     </div>
   </div>
 </section>
--->
 
 <!-- ============================================================ Projects -->
 
@@ -372,7 +211,13 @@
         <p>Transforming survival analysis into standard regression or classification tasks, accompanied by extensive simulation and empirical benchmarks.</p>
       </a>
 
-      <a href="https://github.com/survival-org/user2024-survival-mlr3" target="_blank" class="project-card fade-up">
+      <a href="https://projects.lukasburk.de/survival_benchmark/" target="_blank" class="project-card fade-up">
+        <h3>Large-Scale Neutral Comparison Study</h3>
+        <div class="meta"><span class="badge">Benchmark</span></div>
+        <p>Twenty-one survival models compared on 34 publicly available datasets &mdash; interactive companion website with all results, rankings and critical-difference diagrams.</p>
+      </a>
+
+      <a href="https://survival-org.github.io/user2024-survival-mlr3/" target="_blank" class="project-card fade-up">
         <h3>useR! 2024 &mdash; ML for Survival with mlr3</h3>
         <div class="meta"><span class="badge">Tutorial</span></div>
         <p>Materials for the useR! 2024 tutorial on machine learning for survival analysis using the mlr3 ecosystem.</p>
@@ -407,11 +252,55 @@
 
       <div class="software-card fade-up">
         <h3>mlr3proba</h3>
-        <div class="lang">R &middot; CRAN</div>
+        <div class="lang">R</div>
         <p>Probabilistic supervised learning for mlr3 &mdash; survival analysis, density estimation, and probabilistic regression.</p>
         <div class="badges">
-          <a href="https://cran.r-project.org/package=mlr3proba" target="_blank"><img src="https://www.r-pkg.org/badges/version/mlr3proba" alt="CRAN"></a>
           <a href="https://github.com/mlr-org/mlr3proba" target="_blank"><img src="https://img.shields.io/github/stars/mlr-org/mlr3proba?style=flat&color=CED8B2" alt="Stars"></a>
+        </div>
+      </div>
+
+      <div class="software-card fade-up">
+        <h3>mlr3survival</h3>
+        <div class="lang">R</div>
+        <p>Machine learning for survival analysis in mlr3 &mdash; core package with survival tasks, learners and measures.</p>
+        <div class="badges">
+          <a href="https://github.com/mlr-org/mlr3survival" target="_blank"><img src="https://img.shields.io/github/stars/mlr-org/mlr3survival?style=flat&color=CED8B2" alt="Stars"></a>
+        </div>
+      </div>
+
+      <div class="software-card fade-up">
+        <h3>mlr3cmprsk</h3>
+        <div class="lang">R</div>
+        <p>Machine learning for competing risks in mlr3 &mdash; a unified interface for right-censored data with several mutually exclusive event types.</p>
+        <div class="badges">
+          <a href="https://github.com/mlr-org/mlr3cmprsk" target="_blank"><img src="https://img.shields.io/github/stars/mlr-org/mlr3cmprsk?style=flat&color=CED8B2" alt="Stars"></a>
+        </div>
+      </div>
+
+      <div class="software-card fade-up">
+        <h3>mlr3landmarking</h3>
+        <div class="lang">R</div>
+        <p>Landmarking pipelines for dynamic survival prediction in mlr3, with optional summaries of longitudinal data.</p>
+        <div class="badges">
+          <a href="https://github.com/survival-org/mlr3landmarking" target="_blank"><img src="https://img.shields.io/github/stars/survival-org/mlr3landmarking?style=flat&color=CED8B2" alt="Stars"></a>
+        </div>
+      </div>
+
+      <div class="software-card fade-up">
+        <h3>mlr3pseudovalue</h3>
+        <div class="lang">R</div>
+        <p>Pseudo-value reduction for mlr3 &mdash; turns a survival task into a regression task, so that any regression learner can be used.</p>
+        <div class="badges">
+          <a href="https://github.com/survival-org/mlr3pseudovalue" target="_blank"><img src="https://img.shields.io/github/stars/survival-org/mlr3pseudovalue?style=flat&color=CED8B2" alt="Stars"></a>
+        </div>
+      </div>
+
+      <div class="software-card fade-up">
+        <h3>simpexp</h3>
+        <div class="lang">R</div>
+        <p>Simulation of single-event, competing-risks and multi-state event histories from piece-wise exponential hazards.</p>
+        <div class="badges">
+          <a href="https://github.com/survival-org/simpexp" target="_blank"><img src="https://img.shields.io/github/stars/survival-org/simpexp?style=flat&color=CED8B2" alt="Stars"></a>
         </div>
       </div>
 
@@ -436,47 +325,74 @@
 
     <div class="pub-list">
       <div class="pub-item fade-up">
-        <div class="pub-year">2024</div>
+        <div class="pub-year">2026</div>
         <div class="pub-body">
-          <h3>Deep Learning for Survival Analysis: A Review</h3>
-          <div class="authors">Wiegrebe, S., Kopper, P., Bischl, B., Bender, A.</div>
-          <div class="venue">Artificial Intelligence Review</div>
+          <h3><a href="https://arxiv.org/abs/2212.05260" target="_blank">When Are Scoring Rules Proper? Bridging Theory and Practice in Survival Model Evaluation</a></h3>
+          <div class="authors">Zobolas, J., Sonabend, R., De Bin, R., Piller, J., Kopper, P., Burk, L., Bender, A.</div>
+          <div class="venue">Preprint, arXiv:2212.05260</div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-up">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <h3><a href="https://arxiv.org/abs/1806.01042" target="_blank">pammtools: Piece-wise Exponential Additive Mixed Modeling Tools</a></h3>
+          <div class="authors">Piller, J., Scheipl, F., Kopper, P., Bender, A.</div>
+          <div class="venue">Preprint, arXiv:1806.01042</div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-up">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1007/s10985-026-09714-0" target="_blank">Reduction Techniques for Survival Analysis</a></h3>
+          <div class="authors">Piller, J., Orsini, L., Wiegrebe, S., Langbein, S. H., Burk, L., Zobolas, J., Studener, P., Goeswein, M., Bender, A.</div>
+          <div class="venue">Lifetime Data Analysis 32(2):34</div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-up">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1093/bioinformatics/btag186" target="_blank">A Large-Scale Neutral Comparison Study of Survival Models on Low-Dimensional Data</a></h3>
+          <div class="authors">Burk, L., Zobolas, J., Bischl, B., Bender, A., Wright, M. N., Sonabend, R.</div>
+          <div class="venue">Bioinformatics 42(5):btag186</div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-up">
+        <div class="pub-year">2025</div>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1007/978-3-032-06109-6_5" target="_blank">On Training Survival Models with Scoring Rules</a></h3>
+          <div class="authors">Kopper, P., R&uuml;gamer, D., Sonabend, R., Bischl, B., Bender, A.</div>
+          <div class="venue">ECML PKDD 2025, 74&ndash;91</div>
+        </div>
+      </div>
+
+      <div class="pub-item fade-up">
+        <div class="pub-year">2025</div>
+        <div class="pub-body">
+          <h3><a href="https://doi.org/10.1002/bimj.70036" target="_blank">High-Dimensional Variable Selection With Competing Events Using Cooperative Penalized Regression</a></h3>
+          <div class="authors">Burk, L., Bender, A., Wright, M. N.</div>
+          <div class="venue">Biometrical Journal 67(1):e70036</div>
         </div>
       </div>
 
       <div class="pub-item fade-up">
         <div class="pub-year">2024</div>
         <div class="pub-body">
-          <h3>Scoring Rules for Survival Analysis</h3>
-          <div class="authors">Sonabend, R., Zobolas, J., Bischl, B., Bender, A.</div>
-          <div class="venue">Preprint</div>
-        </div>
-      </div>
-
-      <div class="pub-item fade-up">
-        <div class="pub-year">2024</div>
-        <div class="pub-body">
-          <h3>Reduction Techniques for Survival Analysis</h3>
-          <div class="authors">Piller, J., Bender, A., Bischl, B.</div>
-          <div class="venue">Preprint</div>
+          <h3><a href="https://doi.org/10.1007/s10462-023-10681-3" target="_blank">Deep Learning for Survival Analysis: A Review</a></h3>
+          <div class="authors">Wiegrebe, S., Kopper, P., Sonabend, R., Bischl, B., Bender, A.</div>
+          <div class="venue">Artificial Intelligence Review 57(3):65</div>
         </div>
       </div>
 
       <div class="pub-item fade-up">
         <div class="pub-year">2021</div>
         <div class="pub-body">
-          <h3>A General Machine Learning Framework for Survival Analysis</h3>
-          <div class="authors">Sonabend, R., Kiraly, F., Bender, A., Bischl, B., Lang, M.</div>
-          <div class="venue">ECML PKDD</div>
-        </div>
-      </div>
-
-      <div class="pub-item fade-up">
-        <div class="pub-year">2021</div>
-        <div class="pub-body">
-          <h3>pammtools: Piece-wise Exponential Additive Mixed Modeling Tools for Survival Analysis</h3>
-          <div class="authors">Bender, A., Scheipl, F.</div>
-          <div class="venue">Journal of Statistical Software</div>
+          <h3><a href="https://doi.org/10.1007/978-3-030-67664-3_10" target="_blank">A General Machine Learning Framework for Survival Analysis</a></h3>
+          <div class="authors">Bender, A., R&uuml;gamer, D., Scheipl, F., Bischl, B.</div>
+          <div class="venue">ECML PKDD 2020, 158&ndash;173</div>
         </div>
       </div>
     </div>
@@ -511,6 +427,7 @@
   </div>
 </footer>
 
+<script src="js/people.js?v=2026-12-11"></script>
 <script src="js/main.js?v=2026-10-19"></script>
 </body>
 </html>
