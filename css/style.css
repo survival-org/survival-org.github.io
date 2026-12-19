@@ -486,6 +486,9 @@ h3 { font-size: 1.125rem; }
   .news-item { padding: 20px; gap: 16px; }
   .news-thumb { flex: 0 0 80px; }
   .news-thumb img { width: 80px; }
+  .news-item--with-logo { flex-direction: column; }
+  .news-item--with-logo .news-thumb { flex-basis: auto; }
+  .news-item--with-logo .news-body { width: 100%; }
   .news-thumb--figure { flex: 0 0 120px; }
   .news-thumb--figure img { width: 120px; }
 
